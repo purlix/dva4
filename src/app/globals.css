@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #000000;
+  --color-panel: #16181c;
+  --color-panel-2: #202327;
+  --color-line: #2f3336;
+  --color-line-soft: #1e2124;
+  --color-ink: #e7e9ea;
+  --color-dim: #71767b;
+  --color-accent: #1d9bf0;
+  --color-accent-hover: #1a8cd8;
+  --color-danger: #f4212e;
+  --color-success: #00ba7c;
+  --color-gold: #ffd400;
+  --color-unkfunc: #8bae52;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-padding-top: 64px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-y: scroll;
+  }
+
+  ::selection {
+    background: rgba(29, 155, 240, 0.35);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  /* Тонкий скроллбар в тёмной теме */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #3a3f45 transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: #3a3f45;
+    border-radius: 8px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* ---------- Контент постов (HTML с двача) ---------- */
+
+.post-html {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.45;
+  font-size: 15px;
+  color: var(--color-ink);
+}
+
+.post-html-lg .post-html {
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.post-html p {
+  margin: 0 0 0.45em;
+}
+.post-html p:last-child {
+  margin-bottom: 0;
+}
+.post-html br {
+  line-height: 1.2;
+}
+.post-html a.post-ref,
+.post-html a.ext-link {
+  color: var(--color-accent);
+}
+.post-html a.post-ref:hover,
+.post-html a.ext-link:hover {
+  text-decoration: underline;
+}
+.post-html .unkfunc {
+  color: var(--color-unkfunc);
+}
+.post-html .u {
+  text-decoration: underline;
+}
+.post-html .s,
+.post-html s,
+.post-html strike {
+  text-decoration: line-through;
+}
+.post-html .spoiler {
+  background: #3b4046;
+  color: transparent;
+  border-radius: 4px;
+  padding: 0 2px;
+  cursor: pointer;
+  user-select: none;
+  text-shadow: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.post-html .spoiler.spoiler-open {
+  background: rgba(113, 118, 123, 0.28);
+  color: inherit;
+  user-select: text;
+}
+.post-html code {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+.post-html pre {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  margin: 0.3em 0 0.5em;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: pre;
+}
+.post-html pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+}
+.post-html blockquote {
+  border-left: 3px solid var(--color-line);
+  padding-left: 10px;
+  margin: 0.2em 0 0.5em;
+  color: #c9cdd1;
+}
+.post-html ul,
+.post-html ol {
+  margin: 0.2em 0 0.5em;
+  padding-left: 1.35em;
+}
+.post-html ul {
+  list-style: disc;
+}
+.post-html ol {
+  list-style: decimal;
+}
+.post-html li {
+  margin: 0.1em 0;
+}
+.post-html h1,
+.post-html h2,
+.post-html h3,
+.post-html h4 {
+  font-weight: 700;
+  margin: 0.25em 0 0.3em;
+  line-height: 1.25;
+}
+.post-html h1 {
+  font-size: 1.25em;
+}
+.post-html h2 {
+  font-size: 1.15em;
+}
+.post-html h3 {
+  font-size: 1.05em;
+}
+.post-html h4 {
+  font-size: 1em;
+}
+.post-html hr {
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  margin: 0.6em 0;
+}
+.post-html sub,
+.post-html sup {
+  font-size: 0.75em;
+}
+
+/* ---------- Анимации ---------- */
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.toast-in {
+  animation: toastIn 0.18s ease-out;
+}
+
+@keyframes postFlash {
+  0% {
+    background-color: rgba(29, 155, 240, 0.22);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+.post-flash {
+  animation: postFlash 2.2s ease-out;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.modal-in {
+  animation: modalIn 0.16s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fade-in {
+  animation: fadeIn 0.15s ease-out;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
